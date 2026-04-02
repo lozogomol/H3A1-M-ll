@@ -1,0 +1,45 @@
+<div class="split-wrapper">
+  <div class="info-side">
+    <div class="brand-box">
+      <h1 class="logo">
+        <span class="v-white">Vector</span><span class="i-jade">isk</span>
+      </h1>
+      <p>RED DE VIGILANCIA EPIDEMIOLÓGICA</p>
+    </div>
+  </div>
+
+  <div class="form-side">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>ACCESO AL <span class="jade">SISTEMA</span></h2>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="onLogin()">
+        <div class="form-single-column">
+          <div class="input-group">
+            <label>CORREO ELECTRÓNICO</label>
+            <input type="email" name="email" [(ngModel)]="loginData.email" spellcheck="false" required>
+          </div>
+          
+          <div class="input-group">
+            <label>CONTRASEÑA</label>
+            <input type="password" name="password" [(ngModel)]="loginData.password" required>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button type="submit" class="btn-gui main">
+            ACCEDER
+          </button>
+          <button type="button" routerLink="/" class="btn-gui secondary">
+            VOLVER
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        <p>¿NO TIENES CUENTA? <a routerLink="/register">REGÍSTRATE AQUÍ</a></p>
+      </div>
+    </div>
+  </div>
+</div>

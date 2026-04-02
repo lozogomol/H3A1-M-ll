@@ -1,0 +1,143 @@
+$jade: #00A86B;
+$white: #ffffff;
+$midnight-blue: #020817;
+
+.split-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: $midnight-blue;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+}
+
+.info-side {
+  flex: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $midnight-blue;
+  border-right: 1px solid rgba($jade, 0.2);
+  .brand-box {
+    text-align: center;
+    .logo {
+      font-size: 3.5rem;
+      font-weight: 600;
+      .v-white { color: $white; }
+      .i-jade { color: $jade; text-shadow: 0 0 25px rgba($jade, 0.4); }
+    }
+    p { color: $jade; font-size: 0.7rem; letter-spacing: 4px; margin-top: 10px; }
+  }
+}
+
+.form-side {
+  flex: 1.3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 90%;
+  max-width: 750px;
+  padding: 1.5rem;
+}
+
+.auth-header h2 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: $white;
+  margin-bottom: 2rem;
+  text-align: center;
+  .jade { color: $jade; }
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: $jade;
+    letter-spacing: 1.2px;
+  }
+  input, select {
+    background-color: #0a0f1d;
+    border: 1px solid rgba($jade, 0.3);
+    padding: 0.8rem;
+    color: $white;
+    font-size: 0.85rem;
+    border-radius: 0;
+    width: 100%;
+    transition: all 0.2s ease;
+    &:focus { outline: none; border-color: $jade; background-color: #0e1628; }
+  }
+  .select-wrapper {
+    position: relative;
+    select {
+      appearance: none; // Quita la flecha nativa
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      cursor: pointer;
+      // Sin ::after aquí, la flecha desaparece por completo
+      option { background-color: $midnight-blue; color: $white; }
+    }
+  }
+}
+
+.nav-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.btn-gui {
+  width: 280px;
+  height: 55px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  background: transparent;
+  border-radius: 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  &.main {
+    border: 1px solid $jade;
+    color: $jade;
+    background: rgba(0, 168, 107, 0.08);
+    &:hover { background: $jade; color: $midnight-blue; box-shadow: 0 0 30px rgba(0, 168, 107, 0.4); }
+  }
+  &.secondary {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: $white;
+    background: rgba(255, 255, 255, 0.05);
+    &:hover { background: $white; color: $midnight-blue; border-color: $white; box-shadow: 0 0 30px rgba(255, 255, 255, 0.2); }
+  }
+}
+
+.auth-footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.7rem;
+  color: rgba($white, 0.4);
+  a { color: $jade; text-decoration: none; font-weight: 600; &:hover { border-bottom: 1px solid $jade; } }
+}

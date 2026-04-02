@@ -1,0 +1,74 @@
+<div class="split-wrapper">
+  <div class="info-side">
+    <div class="brand-box">
+      <h1 class="logo">
+        <span class="v-white">Vector</span><span class="i-jade">isk</span>
+      </h1>
+      <p>RED DE VIGILANCIA EPIDEMIOLÓGICA</p>
+    </div>
+  </div>
+
+  <div class="form-side">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h2>REGISTRO DE <span class="jade">USUARIO</span></h2>
+      </div>
+
+      <form class="auth-form" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="column">
+            <div class="input-group">
+              <label>NOMBRE COMPLETO</label>
+              <input type="text" name="nombre" [(ngModel)]="userData.nombre" spellcheck="false" required>
+            </div>
+            <div class="input-group">
+              <label>CORREO ELECTRÓNICO</label>
+              <input type="email" name="email" [(ngModel)]="userData.email" spellcheck="false" required>
+            </div>
+            <div class="input-group">
+              <label>DEPARTAMENTO</label>
+              <div class="select-wrapper">
+                <select [(ngModel)]="selectedDepartamento" name="departamento" required>
+                  <option value="" disabled selected>SELECCIONAR...</option>
+                  <option value="LP">LA PAZ</option>
+                  <option value="SC">SANTA CRUZ</option>
+                  <option value="CB">COCHABAMBA</option>
+                  <option value="OR">ORURO</option>
+                  <option value="PT">POTOSÍ</option>
+                  <option value="CH">CHUQUISACA</option>
+                  <option value="TJ">TARIJA</option>
+                  <option value="BN">BENI</option>
+                  <option value="PN">PANDO</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="column">
+            <div class="input-group">
+              <label>CONTRASEÑA</label>
+              <input type="password" name="password" [(ngModel)]="userData.password" required>
+            </div>
+            <div class="input-group">
+              <label>CONFIRMAR CONTRASEÑA</label>
+              <input type="password" name="confirmPassword" [(ngModel)]="userData.confirmPassword" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-actions">
+          <button type="submit" class="btn-gui main">
+            CREAR CUENTA
+          </button>
+          <button type="button" routerLink="/" class="btn-gui secondary">
+            VOLVER
+          </button>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        <p>¿YA TIENES CUENTA? <a routerLink="/login">INICIA SESIÓN</a></p>
+      </div>
+    </div>
+  </div>
+</div>

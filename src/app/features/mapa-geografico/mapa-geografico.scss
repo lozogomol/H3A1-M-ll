@@ -1,0 +1,150 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+$jade: #00A86B;
+$white: #ffffff;
+$midnight-blue: #020817;
+$cyber-bg: rgba(2, 8, 23, 0.7);
+
+.map-wrapper {
+  position: absolute;
+  width: 100%; height: 100%;
+  background-color: $midnight-blue;
+  overflow: hidden;
+
+  // Rejilla de fondo para look de radar
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba($jade, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba($jade, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.3;
+  }
+
+  #map-viewport {
+    width: 100%; height: 100%;
+    opacity: 0;
+    transition: opacity 2s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: saturate(1.2) brightness(0.9);
+  }
+
+  &.ready #map-viewport { opacity: 1; }
+
+  // TELEMETRY BAR ESTILO "HUD"
+  .telemetry-bar {
+    position: absolute;
+    top: 20px; left: 20px; right: 20px;
+    z-index: 10;
+    background: $cyber-bg;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba($jade, 0.3);
+    clip-path: polygon(0 0, 98% 0, 100% 30%, 100% 100%, 2% 100%, 0 70%); // Esquinas cortadas tácticas
+    padding: 15px 30px;
+    color: $white;
+
+    .header-tag {
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      background: $jade;
+      color: $midnight-blue;
+      font-size: 0.5rem;
+      padding: 2px 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .sections-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .bar-section {
+      border-right: 1px solid rgba($white, 0.1);
+      padding-right: 20px;
+      flex: 1;
+
+      &:last-child { border: none; }
+
+      label {
+        display: block;
+        font-size: 0.55rem;
+        color: $jade;
+        letter-spacing: 2px;
+        font-weight: 800;
+        margin-bottom: 5px;
+        opacity: 0.8;
+      }
+
+      .value {
+        font-family: 'JetBrains Mono', monospace; // Tipografía técnica
+        font-size: 2rem;
+        font-weight: 800;
+        color: $white;
+        text-shadow: 0 0 10px rgba($white, 0.3);
+
+        small { font-size: 0.8rem; margin-left: 4px; color: $jade; }
+      }
+
+      .status-tag {
+        display: block;
+        font-size: 0.6rem;
+        color: $white;
+        background: rgba($jade, 0.2);
+        padding: 2px 6px;
+        width: fit-content;
+        margin-top: 5px;
+      }
+    }
+
+    .location-box {
+      flex: 2;
+      .city-name {
+        font-size: 1.3rem;
+        font-weight: 900;
+        letter-spacing: 1px;
+        margin: 0;
+      }
+      .coords-display {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: $jade;
+      }
+    }
+  }
+
+  // LOADER REDISEÑADO
+  .map-loader {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    text-align: center;
+
+    .scanner-circle {
+      width: 100px; height: 100px;
+      border: 2px solid $jade;
+      border-radius: 50%;
+      border-top-color: transparent;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+
+    .glitch-text {
+      color: $jade;
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      font-weight: 900;
+      text-shadow: 2px 0 red, -2px 0 blue; // Efecto glitch leve
+      animation: pulse 1.5s infinite;
+    }
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }

@@ -1,0 +1,138 @@
+$jade: #00A86B;
+$white: #ffffff;
+$midnight-blue: #020817;
+$red-alert: #ff4d4d;
+
+.gui-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background-color: $midnight-blue;
+  color: $white;
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+
+  &.collapsed .sidebar-panel { margin-left: -280px; }
+}
+
+.sidebar-panel {
+  width: 280px;
+  min-width: 280px;
+  background-color: $midnight-blue;
+  border-right: 1px solid rgba($jade, 0.2);
+  display: flex;
+  flex-direction: column;
+  transition: margin 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 20;
+}
+
+.brand-container {
+  padding: 3.5rem 1rem;
+  text-align: center;
+  .logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin: 0;
+    .v-white { color: $white; }
+    .i-jade { color: $jade; text-shadow: 0 0 15px rgba($jade, 0.4); }
+  }
+}
+
+.main-nav { flex: 1; padding: 1rem; }
+.panel-footer { padding: 1rem; border-top: 1px solid rgba($jade, 0.1); }
+.menu-items, .user-control { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+
+/* --- DISEÑO DE BOTÓN MAESTRO --- */
+.btn-gui {
+  width: 100%;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba($white, 0.03);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  font-family: 'Inter', sans-serif;
+  border: 1px solid rgba($white, 0.1);
+  position: relative;
+  color: rgba($white, 0.5);
+
+  /* Barrita lateral invisible por defecto */
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 3px;
+    height: 0;
+    transition: height 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  /* --- ESTADO: MAPA (JADE) --- */
+  &.nav-item {
+    &.active-link, &:hover {
+      border-color: $jade;
+      color: $white;
+      background: rgba($jade, 0.1);
+      &::before {
+        height: 100%;
+        background: $jade;
+        box-shadow: 0 0 12px $jade;
+      }
+    }
+  }
+
+  /* --- ESTADO: USUARIO (BLANCO) --- */
+  &.user-item {
+    &.active-link, &:hover {
+      border-color: $white;
+      color: $white;
+      background: rgba($white, 0.1);
+      &::before {
+        height: 100%;
+        background: $white;
+        box-shadow: 0 0 12px $white;
+      }
+    }
+  }
+
+  /* --- ESTADO: CERRAR SESIÓN (ROJO) --- */
+  &.logout-item {
+    color: rgba($red-alert, 0.8);
+    border-color: rgba($red-alert, 0.3);
+    margin-bottom: 5px;
+    &:hover {
+      color: $white;
+      background: rgba($red-alert, 0.1);
+      border-color: $red-alert;
+      &::before {
+        height: 100%;
+        background: $red-alert;
+        box-shadow: 0 0 12px $red-alert;
+      }
+    }
+  }
+}
+
+.dashboard-viewport {
+  flex: 1;
+  background-color: $midnight-blue;
+  position: relative;
+  /* Limpieza de etiquetas de MapLibre */
+  ::ng-deep {
+    .maplibregl-ctrl-attrib, .maplibregl-ctrl-logo { display: none !important; }
+  }
+}
+
+.panel-toggle {
+  width: 20px; height: 60px; background: $midnight-blue;
+  border: 1px solid rgba($jade, 0.2); border-left: none;
+  align-self: center; cursor: pointer; display: flex; justify-content: center; align-items: center;
+  z-index: 25;
+  .line { width: 2px; height: 30px; background: $jade; }
+  &:hover .line { box-shadow: 0 0 10px $jade; }
+}

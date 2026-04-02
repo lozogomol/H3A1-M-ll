@@ -1,0 +1,44 @@
+<div class="gui-wrapper" [class.collapsed]="isSidebarCollapsed">
+  
+  <aside class="sidebar-panel">
+    <div class="brand-container">
+      <h1 class="logo">
+        <span class="v-white">Vector</span><span class="i-jade">isk</span>
+      </h1>
+    </div>
+
+    <nav class="main-nav">
+      <div class="menu-items">
+        <button class="btn-gui nav-item" 
+                routerLink="/dashboard/mapa" 
+                routerLinkActive="active-link">
+          MAPA GEOGRÁFICO
+        </button>
+      </div>
+    </nav>
+
+    <footer class="panel-footer">
+      <div class="user-control">
+        <div class="logout-container" *ngIf="isUserMenuOpen">
+          <button class="btn-gui logout-item" (click)="logout()">
+            CERRAR SESIÓN
+          </button>
+        </div>
+        
+        <button class="btn-gui user-item" 
+                (click)="toggleUserMenu()"
+                [class.active-link]="isUserMenuOpen">
+          {{ userName }}
+        </button>
+      </div>
+    </footer>
+  </aside>
+
+  <button class="panel-toggle" (click)="toggleSidebar()">
+    <div class="line"></div>
+  </button>
+
+  <main class="dashboard-viewport">
+    <router-outlet></router-outlet>
+  </main>
+</div>

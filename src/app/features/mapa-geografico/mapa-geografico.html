@@ -1,0 +1,43 @@
+<div class="map-wrapper" [class.ready]="mapReady">
+  <div class="grid-overlay"></div>
+  
+  <div class="map-loader" *ngIf="!mapReady">
+    <div class="scanner-circle"></div>
+    <div class="scanner-line"></div>
+    <span class="glitch-text">ESTABLECIENDO ENLACE SATELITAL...</span>
+  </div>
+
+  <div id="map-viewport"></div>
+
+  <div class="telemetry-bar" *ngIf="mapReady">
+    <div class="header-tag">MAPA GEOGRAFICO</div>
+    
+    <div class="sections-container">
+      <div class="bar-section">
+        <label><i class="icon-temp"></i> AMBIENTE</label>
+        <div class="data-group">
+          <span class="value">{{ temperatura }}<small>°C</small></span>
+          <span class="status-tag">{{ climaEstado }}</span>
+        </div>
+      </div>
+
+      <div class="bar-section">
+        <label>HUMEDAD RELATIVA</label>
+        <span class="value">{{ humedad }}<small>%</small></span>
+      </div>
+
+      <div class="bar-section">
+        <label>ALTITUD GEODÉSICA</label>
+        <span class="value">{{ altitud }}<small>msnm</small></span>
+      </div>
+
+      <div class="bar-section location-box">
+        <div class="loc-header">
+          <label>VECTOR DE ORIGEN</label>
+          <span class="coords-display">{{ latitud | number:'1.4-4' }} N // {{ longitud | number:'1.4-4' }} E</span>
+        </div>
+        <p class="city-name">{{ lugar }}</p>
+      </div>
+    </div>
+  </div>
+</div>
